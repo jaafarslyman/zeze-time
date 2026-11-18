@@ -1,39 +1,44 @@
 # Zeze Time
 
-Zeze Time is a personal study companion with a shared photo-and-note board.
-Home-page study data stays in browser storage. Board items and photos are stored
-in Supabase and shared without accounts or sign-in.
+Zeze Time is a personal study companion: a to-do list, small habits, an exam
+countdown, a focus timer, a daily love note, and a calendar. Everything you add
+is saved in your own browser's local storage. There are no accounts, no server,
+and no database to set up.
+
+The heart button in the navigation opens a second, slower page: a scroll of
+little messages, blooming flowers, and notes to cheer her on. Its words live in
+one place, `artifacts/dr-hala/src/lib/love-content.ts`, and can be edited freely.
 
 ## Run it
 
-The Replit web workflow starts the app. For a local development shell:
+You need Node.js 20.11 or newer and pnpm 10 (`npm install -g pnpm@10`).
 
 ```sh
+pnpm install
 pnpm --filter @workspace/dr-hala run dev
 ```
 
-## Set up the shared board
+The app opens at <http://localhost:5173>. Set `PORT=3000` to use a different
+port.
 
-1. In the Supabase project, run [`supabase/schema.sql`](supabase/schema.sql)
-   once in **SQL Editor**. It creates the board table, public access policies,
-   and the photo bucket.
-2. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in Replit Secrets.
-   Use the public anon/publishable key, never the `service_role` key.
-3. Restart the web app.
+To build the static site:
 
-The board is intentionally public: anyone who can reach the app can view,
-add, move, and edit its notes, captions, colors, and photos. The app does not
-offer a delete action. Do not put private photos or sensitive notes on the
-board. Supabase enforces the image type and 10 MB limits for uploads; the app
-uses JPEG, PNG, and WebP files.
+```sh
+pnpm --filter @workspace/dr-hala run build
+```
 
-If Supabase isn't configured yet, the home page still works with local browser
-storage and the board shows setup instructions. Board content is never saved
-to local storage.
+It is written to `artifacts/dr-hala/dist/public`, and can be served by any static
+host.
+
+## Notes
+
+- Your tasks, habits, exams, sessions, and notes live in this browser only.
+  Clearing the site's stored data removes them.
+- Nothing is uploaded anywhere; the app works offline once it has loaded.
 
 ## Checks
 
 ```sh
 pnpm --filter @workspace/dr-hala run typecheck
-PORT=24973 BASE_PATH=/ pnpm --filter @workspace/dr-hala run build
+pnpm --filter @workspace/dr-hala run build
 ```

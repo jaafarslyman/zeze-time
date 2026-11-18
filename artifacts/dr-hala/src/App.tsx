@@ -3,7 +3,6 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import BoardPageContainer from '@/pages/BoardPageContainer';
 import {
   createInitialStore,
   readLocalStore,
@@ -14,11 +13,12 @@ import {
   type Store,
   type Task,
 } from '@/lib/store';
+import LovePage from '@/pages/LovePage';
 import NotFound from '@/pages/not-found';
 import {
   ArrowRight, BarChart3, BookOpen, CalendarDays, Check, CheckCircle2, ChevronLeft,
   ChevronRight, Circle, Clock3, Heart, House, Leaf, ListChecks, Pause, Pencil, Play,
-  Plus, RotateCcw, Sparkles, Sprout, StickyNote, Trash2, X,
+  Plus, RotateCcw, Sparkles, Sprout, Trash2, X,
 } from 'lucide-react';
 import { Link, Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 
@@ -412,7 +412,7 @@ function Home() {
 function BottomNavigation() {
   const [location] = useLocation();
   const isHome = location === '/';
-  const isBoard = location === '/board';
+  const isLove = location === '/love';
 
   return (
     <nav
@@ -430,13 +430,13 @@ function BottomNavigation() {
         <House size={20} strokeWidth={2.2} />
       </Link>
       <Link
-        href="/board"
-        aria-label="Memory board"
-        aria-current={isBoard ? 'page' : undefined}
-        data-testid="link-board"
-        className={`grid h-12 w-12 place-items-center rounded-full transition ${isBoard ? 'bg-[hsl(var(--primary))] text-white shadow-sm' : 'text-[hsl(var(--muted-foreground))] hover:bg-pink-50 hover:text-[hsl(var(--primary))]'}`}
+        href="/love"
+        aria-label="A note for you"
+        aria-current={isLove ? 'page' : undefined}
+        data-testid="link-love"
+        className={`grid h-12 w-12 place-items-center rounded-full transition ${isLove ? 'bg-[hsl(var(--primary))] text-white shadow-sm' : 'text-[hsl(var(--muted-foreground))] hover:bg-pink-50 hover:text-[hsl(var(--primary))]'}`}
       >
-        <StickyNote size={20} strokeWidth={2.2} />
+        <Heart size={20} strokeWidth={2.2} />
       </Link>
     </nav>
   );
@@ -448,7 +448,7 @@ function Router() {
       <RoutedErrorBoundary>
         <Switch>
           <Route path="/" component={Home} />
-          <Route path="/board" component={BoardPageContainer} />
+          <Route path="/love" component={LovePage} />
           <Route component={NotFound} />
         </Switch>
       </RoutedErrorBoundary>
